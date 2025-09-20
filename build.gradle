@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'dev.turtywurty'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation('net.dv8tion:JDA:6.0.0-rc.5') {
+        exclude module: 'opus-java'
+        exclude module: 'tink'
+    }
+
+    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation("ch.qos.logback:logback-classic:1.5.18")
+}
+
+application {
+    mainClass = 'dev.turtywurty.bulkemojiuploader.Main'
+}
